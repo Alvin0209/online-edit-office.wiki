@@ -1,0 +1,1 @@
+**Online Edit Office（云协办公）v0.2.1** · 100% 纯宽松开源协议（MIT / Apache-2.0 / BSD / ISC / PostgreSQL）· [GitHub 仓库](https://github.com/Alvin0209/online-edit-office) · [更新日志](https://github.com/Alvin0209/online-edit-office/blob/main/CHANGELOG.md)
