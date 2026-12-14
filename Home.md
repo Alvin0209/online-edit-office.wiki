@@ -2,7 +2,7 @@
 
 **Online Edit Office** 是一套 **100% 纯宽松开源协议（MIT / Apache-2.0 / BSD-3-Clause / ISC / PostgreSQL）** 的企业级多人实时协同办公全家桶，单仓库覆盖 **Word 协同文档、Excel 公式电子表格、PPT 矢量演示文稿、PDF 虚拟化阅读与批注** 四大核心场景。
 
-> 当前正式版本：**`v0.2.1`** · 无 GPL / AGPL / SSPL 传染风险 · 支持企业自由商用、私有化部署与闭源二次集成。
+> 当前正式版本：**`v0.2.2`** · 🚀 **[在线免费体验 Live Demo（GitHub Pages）](https://alvin0209.github.io/online-edit-office/)** · 无 GPL / AGPL / SSPL 传染风险 · 支持企业自由商用、私有化部署与闭源二次集成。
 
 ---
 

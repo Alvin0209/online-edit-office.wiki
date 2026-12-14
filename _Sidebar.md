@@ -1,5 +1,6 @@
 ### 📘 Online Edit Office Wiki
 
+- **[🚀 在线体验 Live Demo](https://alvin0209.github.io/online-edit-office/)**
 - **[🏠 首页 Home](Home)**
 - **[🏛️ 系统架构与 Y.Doc 契约](Architecture-and-YDoc-Contract)**
 - **[⚙️ 四大协同引擎深度解析](Four-Engines-Deep-Dive)**
@@ -11,4 +12,4 @@
 - **[📜 开源协议合规与演进路线](License-Compliance-and-Roadmap)**
 
 ---
-<sub>当前版本：**v0.2.1** · 协议：**MIT**</sub>
+<sub>当前版本：**v0.2.2** · 协议：**MIT**</sub>
