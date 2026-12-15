@@ -79,3 +79,17 @@ Content-Type: application/json
 ```
 
 支持的 `type` 枚举：`doc.moved`、`doc.updated`、`doc.created`、`doc.deleted`、`doc.restored`、`org.changed`。
+
+
+---
+
+## 独立 URL 文件在线预览接口（`v0.3.0` 新增，无数据库依赖）
+
+| 端点 | 方法 | 说明 |
+| :--- | :---: | :--- |
+| `/api/preview/resolve` | `GET` / `POST` | 按远程 `url` / `urlB64` 拉取并解析文件（支持 LRU 缓存、五级格式嗅探与 `POST` 自定义上游请求头） |
+| `/api/preview/file/:cacheId` | `GET` | 字节流直出缓存原件（支持 HTTP `206 Range` 分片、`?download=1` 原件下载及 `CSP: frame-ancestors *`） |
+| `/api/preview/asset/:cacheId/:assetId` | `GET` | 内存直出 `.docx` / `.pptx` 内嵌图片资产 |
+| `/api/preview/health` | `GET` | 健康检查、缓存计数与支持格式清单 |
+
+> 完整参数与 `iframe` 接入代码请参阅 **[独立 URL 在线预览模块指南](URL-Preview-Module)**。
