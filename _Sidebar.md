@@ -13,4 +13,4 @@
 - **[📜 开源协议合规与演进路线](License-Compliance-and-Roadmap)**
 
 ---
-<sub>当前版本：**v0.3.0** · 协议：**MIT**</sub>
+<sub>当前版本：**v0.3.1** · 协议：**MIT**</sub>
