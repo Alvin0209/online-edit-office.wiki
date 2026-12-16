@@ -84,7 +84,9 @@ export function FilePreviewFrame({
 | `download` | 否 | `1` | `1` 允许点击「下载原件」；`0` 隐藏顶部下载按钮 |
 | `theme` | 否 | `light` | `light`（浅色）或 `dark`（深色） |
 | `refresh` | 否 | `0` | 设为 `1` 时绕过服务端 LRU 缓存强制重新拉取 |
-| `sign` / `exp` | 否 | — | 仅当服务端配置 `PREVIEW_SIGN_SECRET` 时需传入的防盗链签名与过期时间戳 |
+| `ticket` | 否 | — | **（安全模式推荐）** 由后端 `POST /api/preview/ticket` 签发的短效不透明票据，传入后忽略地址栏 `url`/`watermark`/`download`/`print` |
+| `print` | 否 | 跟随 `download` | `0` 拦截 `Ctrl/Cmd+P`、隐藏打印按钮并启用 `@media print` 空白遮罩 |
+| `sign` / `exp` | 否 | — | 开启 `PREVIEW_SIGN_SECRET` 时的全参数 HMAC-SHA256 签名（原文 `url\|exp\|watermark\|download\|name`）与过期时间戳 |
 
 ---
 
@@ -93,7 +95,7 @@ export function FilePreviewFrame({
 | 类别 | 支持格式 | 渲染引擎 |
 | :--- | :--- | :--- |
 | **Word / 文档** | `.docx`, `.md`, `.txt`, `.html`, `.json`, `.xml`, `.yaml`, `.log` 等纯文本 | TipTap OSS + 自研 OOXML 解析（内嵌图片走内存直出） |
-| **Excel / 表格** | `.xlsx`, `.csv`, `.tsv` | Univer OSS（只读模式，保留样式/合并单元格/公式值） |
+| **Excel / 表格** | `.xlsx`, `.xlsm`, `.csv`, `.tsv` | Univer 1.6.3 OSS + 5 套官方 Apache-2.0 扩展 + 自研直出 OOXML 解析（主题色/Tint、60 套表格样式、隐藏行列/网格线、内嵌图片与图形、结构化公式、超链接、条件格式、批注、筛选） |
 | **PPT / 演示** | `.pptx` | 自研矢量渲染引擎（含缩略图栏与全屏放映） |
 | **PDF / 版式** | `.pdf` | PDF.js（HTTP `206 Range` 分片直出 + 缩略图 + 书签目录） |
 | **图片** | `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.bmp`, `.svg` | 内置高帧率图片查看器（滚轮缩放 + 90° 旋转） |
@@ -145,7 +147,7 @@ export function FilePreviewFrame({
 - 附加 `?download=1` 时以 `Content-Disposition: attachment` 触发原件下载。
 
 ### `GET /api/preview/asset/:cacheId/:assetId`
-- 内存直出解析 `.docx` / `.pptx` 时提取的嵌入式图片，无需挂载 SeaweedFS / S3。
+- 内存直出解析 `.docx` / `.xlsx` / `.xlsm` / `.pptx` 时提取的嵌入式图片，无需挂载 SeaweedFS / S3。
 
 ### `GET /api/preview/health`
 - 返回当前缓存命中条目数（`cachedEntries`）、内存占用字节（`cachedBytes`）与支持格式清单。
@@ -197,11 +199,32 @@ server {
 
 ```js
 const crypto = require('crypto');
+// 方式 A（最推荐）：后端签发短效不透明票据，前端只打开 previewPath（/preview?ticket=xxx）
+const resp = await fetch('http://127.0.0.1:4050/api/preview/ticket', {
+  method: 'POST',
+  headers: {
+    'content-type': 'application/json',
+    'x-preview-secret': process.env.PREVIEW_SIGN_SECRET,
+  },
+  body: JSON.stringify({
+    url: 'http://10.1.1.20:8080/files/report.docx',
+    watermark: '张明 2026-12-16 内部机密',
+    download: false,
+    print: false,
+    ttlSec: 300,
+  }),
+});
+const { previewPath } = await resp.json();
+
+// 方式 B：全参数 HMAC-SHA256 签名（防篡改 URL / 水印 / 下载开关 / 文件名提示）
 const url = 'http://10.1.1.20:8080/files/report.docx';
-const exp = Math.floor(Date.now() / 1000) + 600; // 10 分钟有效
+const exp = Math.floor(Date.now() / 1000) + 600;
+const watermark = '张明 2026-12-16 内部机密';
+const download = '0';
+const name = '';
 const sign = crypto
   .createHmac('sha256', process.env.PREVIEW_SIGN_SECRET)
-  .update(`${url}|${exp}`)
+  .update(`${url}|${exp}|${watermark}|${download}|${name}`)
   .digest('hex');
-// 拼装：/preview?url=${encodeURIComponent(url)}&exp=${exp}&sign=${sign}
+// 拼装：/preview?url=${encodeURIComponent(url)}&exp=${exp}&watermark=${encodeURIComponent(watermark)}&download=${download}&sign=${sign}
 ```
