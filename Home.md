@@ -2,7 +2,7 @@
 
 **Online Edit Office** 是一套 **100% 纯宽松开源协议（MIT / Apache-2.0 / BSD-3-Clause / ISC / PostgreSQL）** 的企业级多人实时协同办公全家桶，单仓库覆盖 **Word 协同文档、Excel 公式电子表格、PPT 矢量演示文稿、PDF 虚拟化阅读与批注** 四大核心场景。
 
-> 当前正式版本：**`v0.3.0`** · 🚀 **[在线免费体验 Live Demo（GitHub Pages）](https://alvin0209.github.io/online-edit-office/)** · 无 GPL / AGPL / SSPL 传染风险 · 支持企业自由商用、私有化部署与闭源二次集成。
+> 当前正式版本：**`v0.3.3`** · 🚀 **[在线免费体验 Live Demo（GitHub Pages）](https://alvin0209.github.io/online-edit-office/)** · 无 GPL / AGPL / SSPL 传染风险 · 支持企业自由商用、私有化部署与闭源二次集成。
 
 ---
 
@@ -22,9 +22,18 @@
 
 ---
 
-## ✨ 最新版本亮点（`v0.2.0` → `v0.2.1`）
+## ✨ 最新版本亮点（`v0.3.2` → `v0.3.3`）
 
-- **企业级组织架构与零冲突并发治理**：支持无限级 `部门 → 小组 → 目录` 管理、子树递归筛选、批量归档；PostgreSQL 全局锁序杜绝“迁移 vs 删除目录”外键 500 报错，配合乐观锁 `409 MOVE_CONFLICT` 弹窗与 `/api/events` SSE 跨标签实时同步。
+- **性能与工程深度调优（`v0.3.3`）**：
+  - 剔除 `@univerjs/engine-render` 75 个冷门连字符语言包，Vite 生产构建耗时降低 **56.6%**（`52.08s → 22.62s`），构建产物精简 **73 个文件 / -4.24 MB (-21.7%)**；
+  - 零依赖原生 Node `zlib`（Brotli/Gzip）Fastify 响应压缩，`/api/docs` 线上传输缩小 **89.7%**；协同 WAL 刷盘合并单条原子 SQL；
+  - 新增 `npm run test:office:fidelity`（7 份 MIT Open-XML-SDK 真实 `.docx/.xlsx` 回归探针，覆盖 37,523 单元格性能表、样式、表格、条件格式与分页符）及完整富样式 `.xlsx` 导出与 `deleteColumns` 协同删除列；
+  - 新增全局 React `ErrorBoundary` 与后端离线一键重连保护，消除 React 19 切换 Excel/PPT 时的同步卸载告警。
+- **商用级单行工作台与护眼暗色体验（`v0.3.3`）**：
+  - 顶栏重构为 **52px 单行商业级结构**（主 CTA `分享` + `评论` + `历史` + `···` 溢出菜单），收紧侧边栏密度与单行筛选胶囊，悬浮展示文档操作条释放完整标题宽度，全面统一自定义暗色滚动条、`:focus-visible` 焦点环、`prefers-reduced-motion` 与响应式断点；
+  - Word 暗色模式采用护眼纸张表面保障 `.docx` 原生深色标题与表格 100% WCAG AAA 可读性，Word/PDF 默认视图在 `1440×900` 与 `1200×760` 下零横向裁剪。
+- **企业级 OOXML 高保真还原 & 水印防篡改预览（`v0.3.2`）**：直通 OOXML Excel/PPT 解析器、Univer 5 大 Apache-2.0 扩展插件、`POST /api/preview/ticket` 不透明票据与双色自愈防截屏水印。
+- **企业组织架构与零冲突并发治理（`v0.2.0` → `v0.2.1`）**：支持无限级 `部门 → 小组 → 目录` 管理、子树递归筛选、批量归档；PostgreSQL 全局锁序杜绝“迁移 vs 删除目录”外键 500 报错，配合乐观锁 `409 MOVE_CONFLICT` 弹窗与 `/api/events` SSE 跨标签实时同步。
 - **顶级商用工作台交互**：`Ctrl+K` 全局 Spotlight 命令面板、桌面级右键菜单、`?doc=<id>` URL 深度分享链接、可拖拽调宽/折叠侧栏（`Ctrl+\`）、全引擎沉浸式亮/暗双主题、非阻塞玻璃态 Toast 与锚点线程评论（`@成员` 提醒）。
 - **四大引擎深度打磨**：
   - **Word**：选中浮动 BubbleMenu、`/` 斜杠命令块菜单、`Ctrl+V` 截图直传 S3、表格上下文微工具栏、A4 `@media print` 打印样式；
